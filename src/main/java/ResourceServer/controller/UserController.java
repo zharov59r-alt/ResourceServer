@@ -1,22 +1,15 @@
-package SpringSecurityOauthAuthServer.controller;
+package ResourceServer.controller;
 
+import ResourceServer.entity.User;
+import ResourceServer.repository.UserRepository;
+import ResourceServer.service.CustomAuthentication;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.access.prepost.PostFilter;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.access.prepost.PreFilter;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-import SpringSecurityOauthAuthServer.entity.User;
-import SpringSecurityOauthAuthServer.repository.UserRepository;
 
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,8 +23,8 @@ public class UserController {
     @GetMapping("/")
     public String hello() {
         SecurityContext securityContext = SecurityContextHolder.getContext();
-        Authentication authentication = securityContext.getAuthentication();
-        return "Hello " + authentication.getName();
+        CustomAuthentication authentication = (CustomAuthentication) securityContext.getAuthentication();
+        return "Hello " + authentication.getPriority();
     }
 
     @PostMapping("/")
